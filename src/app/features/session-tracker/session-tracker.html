@@ -1,26 +1,12 @@
 <!-- Session Info -->
 
 <!-- Score Recap -->
-<section class="card mb-4">
-  <h3 class="font-bold">Statistiche</h3>
-
-  <div class="flex gap-4">
-    <div class="stat">
-      <span class="label">Punteggio</span>
-      <span class="value">{{ totalScore }}</span>
-    </div>
-
-    <div class="stat">
-      <span class="label">Totale frecce</span>
-      <span class="value">{{ totalArrows }}</span>
-    </div>
-
-    <div class="stat">
-      <span class="label">Media</span>
-      <span class="value">{{ averageScorePerArrow }}</span>
-    </div>
-  </div>
-</section>
+<app-session-info
+  [totalScore]="totalScore"
+  [totalArrows]="totalArrows"
+  [averageScorePerArrow]="averageScorePerArrow"
+>
+</app-session-info>
 
 <!-- Score Keys -->
 <section class="card">
@@ -47,16 +33,18 @@
 
 @for (volee of sessionVolees; track volee) {
   @let voleeNumber = $index + 1;
-
-  <section class="card mt-4">
-    <h3 class="font-bold">Volee {{ voleeNumber }}</h3>
-
-    <div class="volee">
-      @for (score of volee; track score) {
-        <div class="score-key" [class]="score.color">
-          {{ score.label }}
-        </div>
-      }
-    </div>
-  </section>
+  <app-volee-card [volee]="volee" [voleeNumber]="voleeNumber"></app-volee-card>
 }
+
+<div class="actions mt-8 mb-4 flex gap-4">
+  <button type="button" class="cancel-btn flex-1" (click)="cancelSession()">Annulla</button>
+
+  <button
+    type="button"
+    class="save-btn flex-1"
+    (click)="saveSession()"
+    [disabled]="sessionVolees.length === 0"
+  >
+    Salva Sessione
+  </button>
+</div>

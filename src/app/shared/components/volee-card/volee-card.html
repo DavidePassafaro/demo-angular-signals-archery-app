@@ -1,0 +1,11 @@
+<section class="card mt-4">
+  <h3 class="font-bold">Volee {{ voleeNumber }}</h3>
+
+  <div class="volee">
+    @for (score of volee; track score) {
+      <div class="score-key" [class]="score.color">
+        {{ score.label }}
+      </div>
+    }
+  </div>
+</section>

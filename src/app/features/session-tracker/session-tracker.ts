@@ -1,12 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TargetScore, TargetScoreList } from './model/target-score';
+import { SessionInfo } from '../../shared/components/session-info/session-info';
+import { VoleeCard } from '../../shared/components/volee-card/volee-card';
+import { TrainingSessionService } from '../../core/services/training-session.service';
+import { Router } from '@angular/router';
+import { TrainingSession } from '../../core/models/training-session.model';
+import { calculateTotalScore, calculateTotalArrows, calculateAverageScorePerArrow } from '../../shared/utils/session.utils';
 
 @Component({
   selector: 'app-session-tracker',
   templateUrl: './session-tracker.html',
   styleUrl: './session-tracker.scss',
+  imports: [SessionInfo, VoleeCard],
 })
 export class SessionTracker {
+  private trainingSessionService = inject(TrainingSessionService);
+  private router = inject(Router);
+
   readonly arrowsPerVolee: number = 6;
   readonly targetScoreList = TargetScoreList;
 
@@ -26,29 +36,28 @@ export class SessionTracker {
     this.sessionVolees = [...this.sessionVolees, this.currentArrowsScore];
     this.currentArrowsScore = [];
 
-    this.totalScore = this.getTotalScore();
-    this.totalArrows = this.getTotalArrows();
-    this.averageScorePerArrow = this.getAverageScorePerArrow();
+    this.totalScore = calculateTotalScore(this.sessionVolees);
+    this.totalArrows = calculateTotalArrows(this.sessionVolees);
+    this.averageScorePerArrow = calculateAverageScorePerArrow(this.sessionVolees);
   }
 
-  // Private Methods
-
-  private getTotalScore(): number {
-    return this.sessionVolees.reduce((a, b) => {
-      return a + b.reduce((c, d) => c + d.value, 0);
-    }, 0);
+  saveSession(): void {
+    if (this.sessionVolees.length === 0) return;
+    
+    const newSession: TrainingSession = {
+      id: '',
+      date: new Date().toISOString(),
+      volees: this.sessionVolees,
+    };
+    
+    this.trainingSessionService.createSession(newSession).subscribe(() => {
+      this.router.navigate(['/session-list']);
+    });
   }
 
-  private getTotalArrows(): number {
-    return this.sessionVolees.reduce((a, b) => {
-      return a + b.length;
-    }, 0);
+  cancelSession(): void {
+    this.router.navigate(['/session-list']);
   }
 
-  private getAverageScorePerArrow(): number {
-    if (this.getTotalArrows() === 0) {
-      return 0;
-    }
-    return Math.floor((this.getTotalScore() / this.getTotalArrows()) * 10) / 10;
-  }
+
 }

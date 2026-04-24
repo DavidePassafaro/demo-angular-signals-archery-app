@@ -1,0 +1,28 @@
+<header class="header">
+  <h1 class="text-xl font-bold">Le mie sessioni</h1>
+  <button class="add-btn" (click)="goToTracker()">+</button>
+</header>
+
+<div class="session-list">
+  @for (session of sessions; track session.id) {
+    <div class="session-card" (click)="goToDetail(session.id)">
+      <div class="session-info">
+        <div class="date">{{ session.date | date: 'dd/MM/yyyy HH:mm' }}</div>
+
+        <div class="score">Punteggio: {{ session.totalScore }}</div>
+      </div>
+
+      <div class="session-stats">
+        <span>Frecce: {{ session.totalArrows }}</span>
+
+        <span>Media: {{ session.averageScorePerArrow | number: '1.1-2' }}</span>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-state">
+      <p>Nessuna sessione trovata.</p>
+      <br />
+      <p>Clicca sul + per iniziare!</p>
+    </div>
+  }
+</div>

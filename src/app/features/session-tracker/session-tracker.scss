@@ -94,40 +94,43 @@
   border-style: solid;
 }
 
-.stat {
+.actions {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-8);
+  margin-bottom: var(--spacing-4);
+}
+
+.cancel-btn, .save-btn {
   flex: 1;
-  background: var(--surface-color);
-  padding: var(--spacing-2);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
-}
-
-.stat .label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.stat .value {
-  font-size: 1.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+  font-size: 1.25rem;
   font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.1s, opacity 0.2s;
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.cancel-btn {
+  background-color: transparent;
+  border: 2px solid var(--border-subtle);
   color: var(--text-main);
 }
 
-.volee {
-  display: flex;
-  gap: var(--spacing-2);
-  justify-content: center;
-  align-items: center;
+.save-btn {
+  background-color: #3b82f6; /* Using primary color directly for fallback */
+  color: white;
+  box-shadow: var(--shadow-md);
 }
 
-.volee .score-key {
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 1rem;
-}
