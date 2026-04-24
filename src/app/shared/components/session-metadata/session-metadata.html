@@ -1,0 +1,27 @@
+<div class="metadata-card card mb-4">
+  <div class="field">
+    <label for="session-title">Titolo Sessione</label>
+    <input 
+      id="session-title" 
+      type="text" 
+      [ngModel]="title" 
+      (ngModelChange)="onTitleChange($event)"
+      placeholder="Es. Allenamento pre-gara"
+      class="input-field"
+    />
+  </div>
+
+  <div class="field">
+    <label for="session-distance">Distanza (metri)</label>
+    <input 
+      id="session-distance" 
+      type="number" 
+      [ngModel]="distance" 
+      (ngModelChange)="onDistanceChange($event)"
+      placeholder="Es. 18"
+      [readonly]="distanceReadonly"
+      [disabled]="distanceReadonly"
+      class="input-field"
+    />
+  </div>
+</div>

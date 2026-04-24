@@ -4,13 +4,14 @@ import { TrainingSessionService } from '../../core/services/training-session.ser
 import { TrainingSession } from '../../core/models/training-session.model';
 import { SessionInfo } from '../../shared/components/session-info/session-info';
 import { VoleeCard } from '../../shared/components/volee-card/volee-card';
+import { SessionMetadata } from '../../shared/components/session-metadata/session-metadata';
 import { DatePipe } from '@angular/common';
 import { calculateTotalScore, calculateTotalArrows, calculateAverageScorePerArrow } from '../../shared/utils/session.utils';
 
 @Component({
   selector: 'app-session-detail',
   standalone: true,
-  imports: [SessionInfo, VoleeCard, DatePipe],
+  imports: [SessionInfo, VoleeCard, SessionMetadata, DatePipe],
   templateUrl: './session-detail.html',
   styleUrl: './session-detail.scss',
 })
@@ -37,6 +38,13 @@ export class SessionDetail implements OnInit {
           this.router.navigate(['/session-list']);
         }
       });
+    }
+  }
+
+  onTitleChange(newTitle: string): void {
+    if (this.session) {
+      this.session.title = newTitle;
+      this.trainingSessionService.updateSession(this.session).subscribe();
     }
   }
 

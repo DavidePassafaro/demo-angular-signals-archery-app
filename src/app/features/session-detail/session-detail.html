@@ -19,6 +19,13 @@
 </header>
 
 @if (session) {
+  <app-session-metadata
+    [title]="session.title"
+    (titleChange)="onTitleChange($event)"
+    [distance]="session.distance"
+    [distanceReadonly]="true">
+  </app-session-metadata>
+
   <app-session-info
     [totalScore]="totalScore"
     [totalArrows]="totalArrows"

@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { TargetScore, TargetScoreList } from './model/target-score';
 import { SessionInfo } from '../../shared/components/session-info/session-info';
 import { VoleeCard } from '../../shared/components/volee-card/volee-card';
+import { SessionMetadata } from '../../shared/components/session-metadata/session-metadata';
 import { TrainingSessionService } from '../../core/services/training-session.service';
 import { Router } from '@angular/router';
 import { TrainingSession } from '../../core/models/training-session.model';
@@ -11,11 +12,14 @@ import { calculateTotalScore, calculateTotalArrows, calculateAverageScorePerArro
   selector: 'app-session-tracker',
   templateUrl: './session-tracker.html',
   styleUrl: './session-tracker.scss',
-  imports: [SessionInfo, VoleeCard],
+  imports: [SessionInfo, VoleeCard, SessionMetadata],
 })
 export class SessionTracker {
   private trainingSessionService = inject(TrainingSessionService);
   private router = inject(Router);
+
+  sessionTitle: string = '';
+  sessionDistance: number | undefined;
 
   readonly arrowsPerVolee: number = 6;
   readonly targetScoreList = TargetScoreList;
@@ -47,6 +51,8 @@ export class SessionTracker {
     const newSession: TrainingSession = {
       id: '',
       date: new Date().toISOString(),
+      title: this.sessionTitle,
+      distance: this.sessionDistance,
       volees: this.sessionVolees,
     };
     
