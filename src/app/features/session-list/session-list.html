@@ -3,8 +3,17 @@
   <button class="add-btn" (click)="goToTracker()">+</button>
 </header>
 
+<div class="search-bar mb-4">
+  <input 
+    type="text" 
+    [formControl]="searchControl" 
+    placeholder="Cerca per titolo..." 
+    class="input-field w-full"
+  />
+</div>
+
 <div class="session-list">
-  @for (session of sessions; track session.id) {
+  @for (session of sessions$ | async; track session.id) {
     <div class="session-card" (click)="goToDetail(session.id)">
       <div class="session-header mb-2">
         <h3 class="font-bold text-lg">{{ session.title || 'Sessione senza titolo' }}</h3>
