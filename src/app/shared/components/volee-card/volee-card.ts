@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { TargetScore } from '../../../features/session-tracker/model/target-score';
+import { TargetScore } from '../../../core/models/target-score';
 
 @Component({
   selector: 'app-volee-card',

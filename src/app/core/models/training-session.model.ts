@@ -1,4 +1,4 @@
-import { TargetScore } from '../../features/session-tracker/model/target-score';
+import { TargetScore } from './target-score';
 
 export interface TrainingSession {
   id: string;

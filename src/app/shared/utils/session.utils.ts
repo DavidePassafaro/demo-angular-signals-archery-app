@@ -1,4 +1,4 @@
-import { TargetScore } from '../../features/session-tracker/model/target-score';
+import { TargetScore } from '../../core/models/target-score';
 
 export function calculateTotalScore(volees: TargetScore[][]): number {
   if (!volees) return 0;

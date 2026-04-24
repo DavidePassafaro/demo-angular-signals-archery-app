@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TargetScore, TargetScoreList } from './model/target-score';
+import { TargetScore, TargetScoreList } from '../../core/models/target-score';
 import { SessionInfo } from '../../shared/components/session-info/session-info';
 import { VoleeCard } from '../../shared/components/volee-card/volee-card';
 import { SessionMetadata } from '../../shared/components/session-metadata/session-metadata';
