@@ -1,0 +1,133 @@
+/* Layout della tastiera */
+
+.arrows-display {
+  display: grid;
+  gap: var(--spacing-2);
+  grid-template-columns: repeat(6, 1fr);
+  justify-content: center;
+  justify-items: center;
+  margin: 0 auto;
+  max-width: fit-content;
+}
+
+.score-key {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  background-color: var(--surface-color);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-4);
+}
+
+.keypad-btn {
+  height: 4rem;
+  border-radius: var(--radius-md);
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.keypad-btn:active {
+  transform: scale(0.95);
+}
+
+.submit-btn {
+  height: 3.5rem;
+  width: 100%;
+  margin-top: var(--spacing-4);
+  border-radius: var(--radius-md);
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.submit-btn:active {
+  transform: scale(0.95);
+}
+
+/* Varianti di colore basate sui dati */
+.white {
+  background-color: #f8fafc;
+  color: #000;
+  border-style: solid;
+}
+.black {
+  background-color: #18181b;
+  color: #fff;
+  border-style: solid;
+}
+.blue {
+  background-color: #3b82f6;
+  color: #fff;
+  border-style: solid;
+}
+.red {
+  background-color: #dc2626;
+  color: #fff;
+  border-style: solid;
+}
+.yellow {
+  background-color: #facc15;
+  color: #000;
+  border-style: solid;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  background: var(--surface-color);
+  padding: var(--spacing-2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat .label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.stat .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.volee {
+  display: flex;
+  gap: var(--spacing-2);
+  justify-content: center;
+  align-items: center;
+}
+
+.volee .score-key {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1rem;
+}

@@ -1,0 +1,62 @@
+<!-- Session Info -->
+
+<!-- Score Recap -->
+<section class="card mb-4">
+  <h3 class="font-bold">Statistiche</h3>
+
+  <div class="flex gap-4">
+    <div class="stat">
+      <span class="label">Punteggio</span>
+      <span class="value">{{ totalScore }}</span>
+    </div>
+
+    <div class="stat">
+      <span class="label">Totale frecce</span>
+      <span class="value">{{ totalArrows }}</span>
+    </div>
+
+    <div class="stat">
+      <span class="label">Media</span>
+      <span class="value">{{ averageScorePerArrow }}</span>
+    </div>
+  </div>
+</section>
+
+<!-- Score Keys -->
+<section class="card">
+  <div class="arrows-display mb-4">
+    @for (empty of [].constructor(arrowsPerVolee); let i = $index; track i) {
+      <div class="score-key" [class]="currentArrowsScore[i]?.color">
+        {{ currentArrowsScore[i]?.label }}
+      </div>
+    }
+  </div>
+
+  <div class="keypad">
+    @for (scoreKey of targetScoreList; track scoreKey.label) {
+      <button class="keypad-btn" [class]="scoreKey.color" (click)="addScore(scoreKey)">
+        {{ scoreKey.label }}
+      </button>
+    }
+  </div>
+
+  <div>
+    <button type="button" class="submit-btn" (click)="addVolee()">Aggiungi volee</button>
+  </div>
+</section>
+
+@for (volee of sessionVolees; track volee) {
+  @let voleeNumber = $index + 1;
+
+  <section class="card mt-4">
+    <h3 class="font-bold">Volee {{ voleeNumber }}</h3>
+
+    <div class="volee">
+      @for (score of volee; track score) {
+        <div class="score-key" [class]="score.color">
+          {{ score.label }}
+        </div>
+      }
+    </div>
+  </section>
+}
